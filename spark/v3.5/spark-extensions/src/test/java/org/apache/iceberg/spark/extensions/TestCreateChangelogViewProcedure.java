@@ -28,9 +28,11 @@ import org.apache.iceberg.Snapshot;
 import org.apache.iceberg.Table;
 import org.apache.iceberg.relocated.com.google.common.collect.ImmutableList;
 import org.apache.iceberg.spark.SparkReadOptions;
+import org.apache.spark.sql.RuntimeConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
+import scala.collection.immutable.Map;
 
 @ExtendWith(ParameterizedTestExtension.class)
 public class TestCreateChangelogViewProcedure extends ExtensionsTestBase {
@@ -61,6 +63,10 @@ public class TestCreateChangelogViewProcedure extends ExtensionsTestBase {
 
   @TestTemplate
   public void testCustomizedViewName() {
+    RuntimeConfig conf = spark.conf();
+    Map<String, String> all = conf.getAll();
+    System.out.println(all);
+
     createTableWithTwoColumns();
     sql("INSERT INTO %s VALUES (1, 'a')", tableName);
     sql("INSERT INTO %s VALUES (2, 'b')", tableName);
